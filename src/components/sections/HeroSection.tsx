@@ -85,9 +85,11 @@ export default function HeroSection() {
         }}
       >
         <div
-          className="flex flex-col items-center justify-center w-24 h-24 rounded-full"
+          className="flex flex-col items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full"
           style={{
             border: "1px solid var(--accent-gold)",
+            background: "rgba(17,17,16,0.3)",
+            backdropFilter: "blur(8px)",
             animation: "float 5s ease-in-out infinite",
           }}
         >
@@ -105,7 +107,7 @@ export default function HeroSection() {
             <br />
             ARRIVAL
             <br />
-            2025
+            2026
           </span>
         </div>
       </div>
@@ -114,7 +116,7 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 pb-24 md:pb-32">
         {/* Eyebrow */}
         <div
-          className="mb-6"
+          className="mb-4 mt-20 md:mt-0"
           style={{
             opacity: loaded ? 1 : 0,
             transition: "opacity 0.8s ease 0.3s",
@@ -138,12 +140,12 @@ export default function HeroSection() {
           <h1
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(4rem, 12vw, 12rem)",
               fontWeight: 900,
               lineHeight: 0.92,
               color: "#ffffff",
               letterSpacing: "-0.02em",
               transform: loaded ? "translateY(0)" : "translateY(110%)",
+              fontSize: "clamp(3.2rem, 12vw, 12rem)",
               opacity: loaded ? 1 : 0,
               transition: "transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, opacity 0.8s ease 0.2s",
             }}
@@ -155,12 +157,12 @@ export default function HeroSection() {
           <h1
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(4rem, 12vw, 12rem)",
               fontWeight: 900,
               lineHeight: 0.92,
               color: "transparent",
               WebkitTextStroke: "1.5px rgba(255,255,255,0.55)",
               letterSpacing: "-0.02em",
+              fontSize: "clamp(3.2rem, 12vw, 12rem)",
               fontStyle: "italic",
               transform: loaded ? "translateY(0)" : "translateY(110%)",
               opacity: loaded ? 1 : 0,
@@ -174,9 +176,9 @@ export default function HeroSection() {
           <h1
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(4rem, 12vw, 12rem)",
               fontWeight: 900,
               lineHeight: 0.92,
+              fontSize: "clamp(3.2rem, 12vw, 12rem)",
               color: "var(--accent-gold)",
               letterSpacing: "-0.02em",
               transform: loaded ? "translateY(0)" : "translateY(110%)",
