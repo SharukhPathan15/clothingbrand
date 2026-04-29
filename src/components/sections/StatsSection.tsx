@@ -5,7 +5,7 @@ import { useRef, useEffect, useState } from "react";
 const stats = [
   { number: "100", suffix: "%", label: "Premium Fabrics", sub: "Ethically sourced materials" },
   { number: "12", suffix: "+", label: "Signature Pieces", sub: "In the debut collection" },
-  { number: "3", suffix: "yr", label: "Design Process", sub: "Years in the making" },
+  { number: "99", suffix: "Days", label: "Design Process", sub: "Days in the making" },
   { number: "∞", suffix: "", label: "Wearability", sub: "Timeless, not seasonal" },
 ];
 

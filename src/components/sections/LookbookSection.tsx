@@ -2,9 +2,9 @@
 
 import { useRef, useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import image4 from "../../assets/img10.jpeg";
+import image4 from "../../assets/img23.jpeg";
 import image5 from "../../assets/img4.jpeg";
-import image6 from "../../assets/img6.jpeg";
+import image6 from "../../assets/img24.jpeg";
 import Image from "next/image";
 
 const lookbookItems = [

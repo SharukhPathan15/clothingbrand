@@ -54,7 +54,7 @@ export default function HeroSection() {
             color: "rgba(255,255,255,0.4)",
           }}
         >
-          EST. 2025 — PREMIUM CLOTHING
+          EST. 2026 — PREMIUM CLOTHING
         </span>
       </div>
 

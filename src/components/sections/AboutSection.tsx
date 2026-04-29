@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import image4 from "../../assets/img9.jpeg";
+import image4 from "../../assets/img16.jpeg";
 import Image from "next/image";
 
 export default function AboutSection() {

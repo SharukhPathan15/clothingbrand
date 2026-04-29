@@ -55,12 +55,26 @@ export default function CollectionSection() {
     const el = sectionRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
-      { threshold: 0.05 }
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05 },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Near your other useState hooks
+  const [loadingId, setLoadingId] = useState<number | null>(null);
+
+  const handleAddToCart = (id: number) => {
+    setLoadingId(id);
+    // Revert back to "Add to Cart" after 2 seconds
+    setTimeout(() => setLoadingId(null), 2000);
+  };
 
   return (
     <section
@@ -80,7 +94,10 @@ export default function CollectionSection() {
                 transition: "opacity 0.8s ease",
               }}
             >
-              <div className="w-8 h-px" style={{ background: "var(--accent-gold)" }} />
+              <div
+                className="w-8 h-px"
+                style={{ background: "var(--accent-gold)" }}
+              />
               <span
                 style={{
                   fontFamily: "var(--font-mono)",
@@ -103,7 +120,8 @@ export default function CollectionSection() {
                   lineHeight: 1.05,
                   transform: visible ? "translateY(0)" : "translateY(100%)",
                   opacity: visible ? 1 : 0,
-                  transition: "transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, opacity 0.8s ease 0.1s",
+                  transition:
+                    "transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, opacity 0.8s ease 0.1s",
                 }}
               >
                 The Debut{" "}
@@ -147,20 +165,33 @@ export default function CollectionSection() {
               {/* Image */}
               <div className="card-img relative">
                 <Image
-  src={product.image}
-  alt={product.name}
-  width={600}
-  height={600}
-  style={{ filter: product.available ? "none" : "grayscale(60%) brightness(0.6)" }}
-/>
+                  src={product.image}
+                  alt={product.name}
+                  width={600}
+                  height={600}
+                  style={{
+                    filter: product.available
+                      ? "none"
+                      : "grayscale(60%) brightness(0.6)",
+                  }}
+                />
 
                 {/* Coming Soon overlay */}
                 {!product.available && (
                   <div
                     className="absolute inset-0 flex flex-col items-center justify-center"
-                    style={{ background: "rgba(17,17,16,0.55)", backdropFilter: "blur(2px)" }}
+                    style={{
+                      background: "rgba(17,17,16,0.55)",
+                      backdropFilter: "blur(2px)",
+                    }}
                   >
-                    <Lock size={20} style={{ color: "var(--accent-gold)", marginBottom: "10px" }} />
+                    <Lock
+                      size={20}
+                      style={{
+                        color: "var(--accent-gold)",
+                        marginBottom: "10px",
+                      }}
+                    />
                     <span
                       style={{
                         fontFamily: "var(--font-mono)",
@@ -185,9 +216,18 @@ export default function CollectionSection() {
                     fontSize: "0.55rem",
                     letterSpacing: "0.2em",
                     textTransform: "uppercase",
-                    color: product.tag === "Coming Soon" ? "var(--text-muted)" : "var(--bg-primary)",
-                    background: product.tag === "Coming Soon" ? "transparent" : "var(--accent-gold)",
-                    border: product.tag === "Coming Soon" ? "1px solid var(--border-medium)" : "none",
+                    color:
+                      product.tag === "Coming Soon"
+                        ? "var(--text-muted)"
+                        : "var(--bg-primary)",
+                    background:
+                      product.tag === "Coming Soon"
+                        ? "transparent"
+                        : "var(--accent-gold)",
+                    border:
+                      product.tag === "Coming Soon"
+                        ? "1px solid var(--border-medium)"
+                        : "none",
                     padding: "4px 10px",
                   }}
                 >
@@ -226,16 +266,51 @@ export default function CollectionSection() {
                       fontFamily: "var(--font-body)",
                       fontSize: "0.88rem",
                       fontWeight: 600,
-                      color: product.available ? "var(--accent-gold)" : "var(--text-muted)",
+                      color: product.available
+                        ? "var(--accent-gold)"
+                        : "var(--text-muted)",
                     }}
                   >
                     {product.available ? product.price : "TBA"}
                   </span>
                   {product.available && (
                     <button
-                      className="btn-primary !px-4 !py-2 !text-[0.6rem]"
+                      onClick={() => handleAddToCart(product.id)}
+                      disabled={loadingId === product.id}
+                      className="btn-primary !px-4 !py-2 !text-[0.6rem] relative overflow-hidden transition-all duration-300"
+                      style={{
+                        backgroundColor:
+                          loadingId === product.id
+                            ? "transparent"
+                            : "var(--accent-gold)",
+                        color:
+                          loadingId === product.id
+                            ? "var(--accent-gold)"
+                            : "var(--bg-primary)",
+                        border:
+                          loadingId === product.id
+                            ? "1px solid var(--accent-gold)"
+                            : "none",
+                        minWidth: "100px", // Keeps button size stable during text swap
+                      }}
                     >
-                      Add to Cart
+                      <span
+                        className={`transition-all duration-300 ${loadingId === product.id ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"}`}
+                      >
+                        Add to Cart
+                      </span>
+
+                      {loadingId === product.id && (
+                        <span
+                          className="absolute inset-0 flex items-center justify-center animate-in fade-in zoom-in duration-300"
+                          style={{
+                            fontFamily: "var(--font-mono)",
+                            fontSize: "0.55rem",
+                          }}
+                        >
+                          COMING SOON
+                        </span>
+                      )}
                     </button>
                   )}
                 </div>
