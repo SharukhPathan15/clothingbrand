@@ -30,7 +30,7 @@ function useCountdown(targetDate: Date) {
   return timeLeft;
 }
 
-const launchDate = new Date("2027-01-01T00:00:00");
+const launchDate = new Date("2026-07-01T00:00:00");
 
 function TimerUnit({ label, value }: { label: string; value: number }) {
   const [flipping, setFlipping] = useState(false);
